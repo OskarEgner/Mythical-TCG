@@ -5,21 +5,25 @@ public class HandManager : MonoBehaviour
 {
     public int cardAmount;
 
+    [Header("Lists")]
     [SerializeField] List<GameObject> deck = new();
-    [SerializeField] GameObject cardBackside;
-    [SerializeField] int maxVisableCards;
-
-    [Header("Card Scroller")]
-    bool handVisable;
-    [SerializeField] GameObject scrollers;
-
-    [SerializeField] GameObject CreatureScroller;
-    [SerializeField] GameObject itemScroller;
-    [SerializeField] GameObject powersScroller;
 
     public List<GameObject> hand = new();
 
     public List<GameObject> discardPile = new();
+
+    [Header("Card Tags")]
+    [SerializeField] string itemTag;
+    [SerializeField] string creatureTag;
+    [SerializeField] string powerTag;
+
+    [Header("Card Scroller")]
+    [SerializeField] GameObject scrollers;
+    [SerializeField] GameObject creatureScroller;
+    [SerializeField] GameObject itemScroller;
+    [SerializeField] GameObject powersScroller;
+    
+    bool handVisable;
 
     private void Awake()
     {
@@ -33,7 +37,12 @@ public class HandManager : MonoBehaviour
             deck.Remove(card);
             hand.Add(card);
 
-            if (transform.childCount <= maxVisableCards) Instantiate(cardBackside, transform);
+            if (card.tag == creatureTag)
+                card = Instantiate(card, creatureScroller.transform);
+            if (card.tag == powerTag)
+                card = Instantiate(card, powersScroller.transform);
+            if (card.tag == itemTag)
+                card = Instantiate(card, itemScroller.transform);
         }
     }
     public void ToggleHandView()

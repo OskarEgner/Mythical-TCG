@@ -649,9 +649,11 @@ GameObject:
   m_Component:
   - component: {fileID: 6543781549772784523}
   - component: {fileID: 2078481524345577879}
+  - component: {fileID: -1146491333033379529}
+  - component: {fileID: 9120722324283559832}
   m_Layer: 5
   m_Name: PlayerCardTemplate
-  m_TagString: Untagged
+  m_TagString: Creature
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -688,9 +690,73 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 242ace393163c5b4f8be8eeac923da56, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Card
-  maxHealth: 0
-  lightDamage: 0
-  heavyDamage: 0
+  newCard: 1
+  maxHealthText: {fileID: 6572724459314283450}
+  maxHealth: 10
+  lightText: {fileID: 1590059024809085384}
+  lightName: nem
+  lightDamage: 15
+  heavyText: {fileID: 1479869537581311442}
+  heavyName: big nem
+  heavyDamage: 73
+--- !u!114 &-1146491333033379529
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3453353253767461338}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0712269722b2de846a3e3065256748fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardGrabber
+  grabbable: 0
+--- !u!114 &9120722324283559832
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3453353253767461338}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 13
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: -1146491333033379529}
+          m_TargetAssemblyTypeName: CardGrabber, Assembly-CSharp
+          m_MethodName: GetGrabbed
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - eventID: 14
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: -1146491333033379529}
+          m_TargetAssemblyTypeName: CardGrabber, Assembly-CSharp
+          m_MethodName: LetGo
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &3700717613807566474
 GameObject:
   m_ObjectHideFlags: 0
