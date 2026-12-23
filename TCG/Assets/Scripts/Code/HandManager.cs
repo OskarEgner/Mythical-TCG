@@ -15,7 +15,8 @@ public class HandManager : MonoBehaviour
     [Header("Card Tags")]
     [SerializeField] string itemTag;
     [SerializeField] string creatureTag;
-    [SerializeField] string powerTag;
+    [SerializeField] string attachPowerTag;
+    [SerializeField] string usePowerTag;
 
     [Header("Card Scroller")]
     [SerializeField] GameObject scrollers;
@@ -39,7 +40,7 @@ public class HandManager : MonoBehaviour
 
             if (card.tag == creatureTag)
                 card = Instantiate(card, creatureScroller.transform);
-            if (card.tag == powerTag)
+            if (card.tag == attachPowerTag)
                 card = Instantiate(card, powersScroller.transform);
             if (card.tag == itemTag)
                 card = Instantiate(card, itemScroller.transform);

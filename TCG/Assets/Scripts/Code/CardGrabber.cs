@@ -3,10 +3,10 @@ using UnityEngine.InputSystem;
 
 public class CardGrabber : MonoBehaviour
 {
+    public Transform startParent;
+    public Vector3 startPos;
     HandManager handManager;
     Transform canvasTrans;
-    Transform startParent;
-    Vector3 startTransform;
 
     public bool grabbable;
     bool grabbed = false;
@@ -30,7 +30,7 @@ public class CardGrabber : MonoBehaviour
     {
         handManager.ToggleHandView();
 
-        startTransform = transform.position;
+        startPos = transform.position;
         startParent = transform.parent;
 
         transform.SetParent(canvasTrans);
@@ -40,14 +40,18 @@ public class CardGrabber : MonoBehaviour
     {
         grabbed = false;
 
-        RaycastHit2D hit = Physics2D.Raycast(transform.position, -Vector2.up);
-        if (hit.transform.gameObject.layer == LayerMask.NameToLayer("Slot"))
+        RaycastHit2D hit = Physics2D.Raycast(transform.position, Vector2.zero);
+
+        if (hit.collider == null)
         {
-            hit.transform.GetComponent<ISlot>().TakeCard(transform);
+            transform.position = startPos;
+            transform.SetParent(startParent);
             return;
         }
 
-        transform.position = startTransform;
-        transform.SetParent(startParent);
+        if (hit.transform.gameObject.layer == LayerMask.NameToLayer("Slot"))
+        {
+            hit.transform.GetComponent<ISlot>().PhaseCheck(transform);   
+        }
     }
 }

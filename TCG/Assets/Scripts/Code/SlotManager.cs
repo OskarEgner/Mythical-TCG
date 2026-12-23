@@ -1,10 +1,11 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
-using UnityEngine.UIElements;
 
 public class SlotManager : MonoBehaviour
 {
+    public List<ResourceType> resources = new();
+
     [Header("Creature")]
     [SerializeField] GameObject creatureSlot;
 
@@ -30,7 +31,11 @@ public class SlotManager : MonoBehaviour
         creature = creatureSlot.GetComponentInChildren<Card>();
         if (creature == null) return;
 
-        if (creature.newCard) health = creature.maxHealth;
+        if (creature.newCard)
+        {
+            health = creature.maxHealth;
+            creature.newCard = false;
+        } 
         healthText.text = health.ToString();
     }
     public void UpdateHealth(int change)

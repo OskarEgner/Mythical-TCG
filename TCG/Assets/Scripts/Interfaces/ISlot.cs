@@ -2,5 +2,5 @@ using UnityEngine;
 
 public interface ISlot
 {
-    public void TakeCard(Transform t);
+    public void PhaseCheck(Transform t);
 }

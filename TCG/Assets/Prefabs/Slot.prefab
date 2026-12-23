@@ -164,7 +164,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d18b16cce786aeb48929bd8d80f78813, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Slot
-  type: 2
+  isActiveSlot: 0
+  type: 3
 --- !u!61 &7378892927959427763
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -363,7 +364,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d18b16cce786aeb48929bd8d80f78813, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Slot
-  type: 2
+  isActiveSlot: 0
+  type: 3
 --- !u!61 &4060107923189763959
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -575,6 +577,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d18b16cce786aeb48929bd8d80f78813, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Slot
+  isActiveSlot: 0
   type: 1
 --- !u!61 &6257675333610041098
 BoxCollider2D:
@@ -711,6 +714,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d18b16cce786aeb48929bd8d80f78813, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Slot
+  isActiveSlot: 0
   type: 0
 --- !u!61 &8277387547829071905
 BoxCollider2D:
@@ -984,7 +988,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d18b16cce786aeb48929bd8d80f78813, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Slot
-  type: 2
+  isActiveSlot: 0
+  type: 3
 --- !u!61 &7246661052479379698
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1120,7 +1125,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d18b16cce786aeb48929bd8d80f78813, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Slot
-  type: 2
+  isActiveSlot: 0
+  type: 3
 --- !u!61 &5415364211719409963
 BoxCollider2D:
   m_ObjectHideFlags: 0

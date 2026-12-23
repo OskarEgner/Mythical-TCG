@@ -2,5 +2,5 @@ using UnityEngine;
 
 public enum AttackType
 {
-    lightAttack, heavyAttack
+    noAttack, lightAttack, heavyAttack
 }

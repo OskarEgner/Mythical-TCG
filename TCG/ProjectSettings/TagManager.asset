@@ -6,7 +6,8 @@ TagManager:
   tags:
   - Creature
   - Resource
-  - Power
+  - UsePower
+  - AttachPower
   layers:
   - Default
   - TransparentFX

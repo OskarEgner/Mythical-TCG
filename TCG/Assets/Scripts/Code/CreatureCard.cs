@@ -11,11 +11,13 @@ public class Card : MonoBehaviour
 
     [Header("Light Attack")]
     [SerializeField] TextMeshProUGUI lightText;
+    public ResourceType[] lightReq;
     public string lightName;
     public int lightDamage;
 
     [Header("Heavy Attack")]
     [SerializeField] TextMeshProUGUI heavyText;
+    public ResourceType[] heavyReq;
     public string heavyName;
     public int heavyDamage;
 

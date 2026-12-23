@@ -692,13 +692,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Card
   newCard: 1
   maxHealthText: {fileID: 6572724459314283450}
-  maxHealth: 10
+  maxHealth: 500
   lightText: {fileID: 1590059024809085384}
-  lightName: nem
-  lightDamage: 15
+  lightReq: 00000000
+  lightName: Atek
+  lightDamage: 100
   heavyText: {fileID: 1479869537581311442}
-  heavyName: big nem
-  heavyDamage: 73
+  heavyReq: 000000000000000000000000
+  heavyName: Heel
+  heavyDamage: -100
 --- !u!114 &-1146491333033379529
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -711,6 +713,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0712269722b2de846a3e3065256748fa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardGrabber
+  startParent: {fileID: 0}
+  startPos: {x: 0, y: 0, z: 0}
   grabbable: 0
 --- !u!114 &9120722324283559832
 MonoBehaviour:
