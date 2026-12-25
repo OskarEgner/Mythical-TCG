@@ -1258,7 +1258,7 @@ MonoBehaviour:
   itemTag: Resource
   creatureTag: Creature
   attachPowerTag: AttachPower
-  usePowerTag: Usepower
+  usePowerTag: UsePower
   scrollers: {fileID: 7142035649594775652}
   creatureScroller: {fileID: 6218658028722806008}
   itemScroller: {fileID: 3128302177304833890}
@@ -1566,15 +1566,16 @@ MonoBehaviour:
   isTurn: 0
   starts: 1
   opponent: {fileID: 0}
-  activeSlot: {fileID: 2794721139663303056}
   nameText: {fileID: 0}
   darkening: {fileID: 2086767499697431396}
+  activeSlot: {fileID: 2794721139663303056}
   creaturePhase: 0
   resourcePhase: 0
   PowerPhase: 0
   attackPhase: 0
   attackChoice: {fileID: 0}
   activeAttack: 0
+  availableRes: 
 --- !u!1 &4424481804559030050
 GameObject:
   m_ObjectHideFlags: 0

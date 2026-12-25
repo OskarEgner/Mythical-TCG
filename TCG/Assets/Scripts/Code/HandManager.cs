@@ -5,6 +5,8 @@ public class HandManager : MonoBehaviour
 {
     public int cardAmount;
 
+    TurnManager turnManager;
+
     [Header("Lists")]
     [SerializeField] List<GameObject> deck = new();
 
@@ -28,6 +30,7 @@ public class HandManager : MonoBehaviour
 
     private void Awake()
     {
+        turnManager = GetComponentInParent<TurnManager>();
         RandomizeHand();
     }
     public void RandomizeHand()
@@ -40,7 +43,7 @@ public class HandManager : MonoBehaviour
 
             if (card.tag == creatureTag)
                 card = Instantiate(card, creatureScroller.transform);
-            if (card.tag == attachPowerTag)
+            if (card.tag == attachPowerTag || card.tag == usePowerTag)
                 card = Instantiate(card, powersScroller.transform);
             if (card.tag == itemTag)
                 card = Instantiate(card, itemScroller.transform);
@@ -48,12 +51,11 @@ public class HandManager : MonoBehaviour
     }
     public void ToggleHandView()
     {
-        handVisable = scrollers.activeSelf;
-        scrollers.SetActive(!handVisable);
-    }
-    public void PlayCard()
-    {
-
+        if (turnManager.isTurn)
+        {
+            handVisable = scrollers.activeSelf;
+            scrollers.SetActive(!handVisable);
+        }
     }
     public void DrawCard()
     {

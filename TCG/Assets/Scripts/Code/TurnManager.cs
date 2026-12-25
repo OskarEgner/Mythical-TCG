@@ -22,6 +22,7 @@ public class TurnManager : MonoBehaviour
 
     [Header("Attack")]
     [SerializeField] TMP_Dropdown attackChoice;
+    [SerializeField] PowerSlot power;
     public AttackType activeAttack;
     public List<ResourceType> availableRes;
 
@@ -89,6 +90,9 @@ public class TurnManager : MonoBehaviour
         if (activeAttack == AttackType.noAttack)
         {
             attackPhase = false;
+
+            power.UsePower();
+
             Invoke(nameof(SwitchTurn), 0.5f);
         }
 
@@ -96,6 +100,9 @@ public class TurnManager : MonoBehaviour
         {
             opponent.activeSlot.UpdateHealth(-activeSlot.creature.lightDamage);
             attackPhase = false;
+
+            power.UsePower();
+
             Invoke(nameof(SwitchTurn), 0.5f);
         }
 
@@ -103,6 +110,9 @@ public class TurnManager : MonoBehaviour
         {
             opponent.activeSlot.UpdateHealth(-activeSlot.creature.heavyDamage);
             attackPhase = false;
+
+            power.UsePower();
+
             Invoke(nameof(SwitchTurn), 0.5f);
         }
     }
