@@ -5,8 +5,6 @@ public class Slot : MonoBehaviour, ISlot
     TurnManager turnManager;
     SlotManager slotManager;
 
-    public bool isActiveSlot;
-
     public CardType type;
 
     void Start()
@@ -19,7 +17,7 @@ public class Slot : MonoBehaviour, ISlot
     {
         CardGrabber cardGrab = t.GetComponent<CardGrabber>();
 
-        if (!isActiveSlot && turnManager.activeSlot.creature == null)
+        if (!slotManager._isActiveSlot && turnManager.activeSlot._creature == null)
         {
             Failed(t, cardGrab);
             return;
@@ -31,7 +29,7 @@ public class Slot : MonoBehaviour, ISlot
             return;
         }
 
-        if (slotManager.creature != null)
+        if (slotManager._creature != null)
         {
             if (type == CardType.AttachPower && turnManager.PowerPhase)
             {

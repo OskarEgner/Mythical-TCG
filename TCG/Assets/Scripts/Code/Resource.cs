@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Resource : MonoBehaviour
+public class Resource : MonoBehaviour, IResUpd
 {
     public ResourceType type;
 
@@ -11,12 +11,19 @@ public class Resource : MonoBehaviour
         slotManager = GetComponentInParent<SlotManager>();
         if (slotManager == null) return;
 
-        slotManager.resourceCards.Add(gameObject);
-        slotManager.resources.Add(type);
+        slotManager.updateCreature();
+    }
+    public void UpdateResources()
+    {
+        slotManager = GetComponentInParent<SlotManager>();
+        if (slotManager == null) return;
+
+        slotManager._resourceCards.Add(gameObject);
+        slotManager._resources.Add(type);
     }
     public void RemoveResource()
     {
-        slotManager.resources.Remove(type);
+        slotManager._resources.Remove(type);
         Destroy(gameObject);
     }
 }

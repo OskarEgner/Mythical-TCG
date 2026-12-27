@@ -1598,6 +1598,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c234b452f6a089b4f8f152069da31af3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardSwapper
+  _activeChildren: []
+  _swapChildren: []
 --- !u!1 &4424481804559030050
 GameObject:
   m_ObjectHideFlags: 0
@@ -3465,6 +3467,10 @@ PrefabInstance:
       propertyPath: creatureSlot
       value: 
       objectReference: {fileID: 1160259179217133801}
+    - target: {fileID: 5922930404059863993, guid: 82232ecaaf5c13c44a169bad6a0dbd3e, type: 3}
+      propertyPath: isActiveSlot
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6693982198698015391, guid: 82232ecaaf5c13c44a169bad6a0dbd3e, type: 3}
       propertyPath: isActiveSlot
       value: 1

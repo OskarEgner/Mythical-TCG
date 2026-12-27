@@ -4,69 +4,96 @@ using UnityEngine;
 
 public class SlotManager : MonoBehaviour
 {
+    TurnManager _turnManager;
+    CardSwapper _cardSwapper;
+    public bool _isActiveSlot;
+
     [Header("Creature")]
-    public GameObject creatureSlot;
+    public GameObject _creatureSlot;
 
     [Header("health")]
-    public UnityEngine.UI.Image healthImage;
-    public int health;
+    public UnityEngine.UI.Image _healthImage;
+    public int _health;
 
-    TextMeshProUGUI healthText;
+    TextMeshProUGUI _healthText;
 
     [Header("Resources")]
-    public List<ResourceType> resources = new();
-    public List<GameObject> resourceCards;
+    public List<ResourceType> _resources = new();
+    public List<GameObject> _resourceCards;
 
     [Header("Power")]
-    public GameObject powerSlot;
+    public GameObject _powerSlot;
 
     [Header("Debuff")]
-    public GameObject debuffSlot;
+    public GameObject _debuffSlot;
 
-    public Card creature;
+    public Card _creature;
 
     void Awake()
     {
+        _turnManager = GetComponentInParent<TurnManager>();
+        _cardSwapper = GetComponentInParent<CardSwapper>();
         updateCreature();
     }
     public void updateCreature()
     {
-        creature = creatureSlot.GetComponentInChildren<Card>();
-        if (creature == null) return;
+        _creatureSlot = transform.Find("CreatureSlot").gameObject;
+        _healthImage = transform.Find("HealthSlot").GetComponent<UnityEngine.UI.Image>();
+        _powerSlot = transform.Find("PowerSlot").gameObject;
+        _debuffSlot = transform.Find("DebuffSlot").gameObject;
 
-        if (creature.newCard)
+        if (_healthImage != null) _healthText = _healthImage.GetComponentInChildren<TextMeshProUGUI>();
+
+        _creature = _creatureSlot.GetComponentInChildren<Card>();
+       
+        if (_creature == null) return;
+
+        if (_creature.newCard)
         {
-            health = creature.maxHealth;
-            creature.newCard = false;
-        } 
-        healthText = gameObject.transform.GetChild(7).GetComponentInChildren<TextMeshProUGUI>();
-        healthText.text = health.ToString();
+            _health = _creature.maxHealth;
+            _creature.newCard = false;
+        }
+
+        _resources.Clear();
+        _resourceCards.Clear();
+
+        foreach (Transform child in transform.GetComponentInChildren<Transform>())
+        {
+            if (child.GetComponentInChildren<IResUpd>() != null) child.GetComponentInChildren<IResUpd>().UpdateResources();
+        }
+
+        _healthText.text = _health.ToString();
     }
     public void UpdateHealth(int change)
     {
-        if (creature == null) return;
+        if (_creature == null) return;
 
-        health = Mathf.Clamp(health += change, 0, creature.maxHealth);
+        _health = Mathf.Clamp(_health += change, 0, _creature.maxHealth);
 
-        healthText.text = health.ToString();
+        _healthText.text = _health.ToString();
 
-        if (health <= 0)
+        if (_health <= 0)
         {
             KillCreature();
         }
     }
     public void KillCreature()
     {
-        GameObject powerCard = powerSlot.GetComponentInChildren<CardGrabber>().gameObject;
+        GameObject powerCard = null;
 
-        Destroy(creature.gameObject);
-        Destroy(powerCard);
+        if (_powerSlot.transform.childCount > 0) powerCard = _powerSlot.GetComponentInChildren<CardGrabber>().gameObject;
+
+        _turnManager.totalCreatures.Remove(_creature.gameObject);
+        Destroy(_creature.gameObject);
+        if (powerCard != null) Destroy(powerCard);
         
-        foreach (GameObject obj in resourceCards)
+        foreach (GameObject obj in _resourceCards)
         {
             obj.GetComponent<Resource>().RemoveResource();
         }
 
-        healthText.text = "---";
+        if (_turnManager.totalCreatures.Count > 0) _cardSwapper.ForceSwap();
+
+        _healthText.text = "---";
     }
 }

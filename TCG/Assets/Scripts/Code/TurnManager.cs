@@ -64,19 +64,16 @@ public class TurnManager : MonoBehaviour
             ActionPhase = true;
         }
 
-        if (activeSlot.creature == null && totalCreatures.Count > 0)
+        if (activeSlot._creature == null && totalCreatures.Count > 0)
         {
             
         }
-
 
         if (activeAttack == AttackType.noAttack) attackChoice.value = 0;
         if (activeAttack == AttackType.lightAttack) attackChoice.value = 1;
         if (activeAttack == AttackType.heavyAttack) attackChoice.value = 2;
 
         nameText.color = Color.blue;
-
-        Debug.Log(playerName + " startedTurn");
     }
     public void PlayCreature()
     {
@@ -87,25 +84,18 @@ public class TurnManager : MonoBehaviour
             creaturePhase = false;
             SwitchTurn();
         }
-
-        Debug.Log(playerName + " playedCreature");
     }
     public void PlayResource()
     {
         if (!isTurn || !resourcePhase) return;
-
-        availableRes = activeSlot.resources;
-
         creaturePhase = false;
         resourcePhase = false;
-        Debug.Log(playerName + " playedResource");
     }
     public void PlayPower()
     {
         if (!isTurn || !PowerPhase) return;
 
         PowerPhase = false;
-        Debug.Log(playerName + " playedPower");
     }
     public void ChangeAttack()
     {
@@ -114,12 +104,12 @@ public class TurnManager : MonoBehaviour
         if (attackChoice.value == 0) activeAttack = AttackType.noAttack;
         if (attackChoice.value == 1) activeAttack = AttackType.lightAttack;
         if (attackChoice.value == 2) activeAttack = AttackType.heavyAttack;
-
-        Debug.Log(playerName + " changedTo: " + activeAttack);
     }
     public void PlayAttack()
     {
-        if (!isTurn || activeSlot.creature == null) return;
+        if (!isTurn || activeSlot._creature == null) return;
+
+        availableRes = activeSlot._resources;
 
         if (activeAttack == AttackType.noAttack)
         {
@@ -132,9 +122,9 @@ public class TurnManager : MonoBehaviour
 
         if (!ActionPhase) return;
 
-        if (activeAttack == AttackType.lightAttack && CheckAttack(availableRes, activeSlot.creature.lightReq))
+        if (activeAttack == AttackType.lightAttack && CheckAttack(availableRes, activeSlot._creature.lightReq))
         {
-            opponent.activeSlot.UpdateHealth(-activeSlot.creature.lightDamage);
+            opponent.activeSlot.UpdateHealth(-activeSlot._creature.lightDamage);
             ActionPhase = false;
 
             power.UsePower();
@@ -142,9 +132,9 @@ public class TurnManager : MonoBehaviour
             Invoke(nameof(SwitchTurn), 0.5f);
         }
 
-        if (activeAttack == AttackType.heavyAttack && CheckAttack(availableRes, activeSlot.creature.heavyReq))
+        if (activeAttack == AttackType.heavyAttack && CheckAttack(availableRes, activeSlot._creature.heavyReq))
         {
-            opponent.activeSlot.UpdateHealth(-activeSlot.creature.heavyDamage);
+            opponent.activeSlot.UpdateHealth(-activeSlot._creature.heavyDamage);
             ActionPhase = false;
 
             power.UsePower();
@@ -152,7 +142,6 @@ public class TurnManager : MonoBehaviour
             Invoke(nameof(SwitchTurn), 0.5f);
         }
     }
-    
     public void SwitchTurn()
     {
         if (isTurn != true) return;
@@ -170,8 +159,6 @@ public class TurnManager : MonoBehaviour
         ActionPhase = false;
 
         nameText.color = Color.red;
-
-        Debug.Log(playerName + " endedTurn");
     }
     bool CheckAttack(List<ResourceType> res, ResourceType[] req)
     {
