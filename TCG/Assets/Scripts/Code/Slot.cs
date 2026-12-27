@@ -74,16 +74,15 @@ public class Slot : MonoBehaviour, ISlot
 
         GetComponentInParent<SlotManager>().updateCreature();
 
-        TurnInteract();
+        TurnInteract(card.gameObject);
 
         Destroy(t.gameObject);
-
-        TurnInteract();
     }
-    void TurnInteract()
+    void TurnInteract(GameObject g)
     {
         if (type == CardType.Creature)
         {
+            turnManager.totalCreatures.Add(g);
             turnManager.PlayCreature();
         }
         if (type == CardType.AttachPower)

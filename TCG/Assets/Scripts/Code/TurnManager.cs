@@ -1,24 +1,29 @@
 using TMPro;
 using UnityEngine;
 using System.Collections.Generic;
+using System.Linq;
 
 public class TurnManager : MonoBehaviour
 {
     public string playerName;
 
-    public bool isTurn;
-    public bool starts;
-
     [SerializeField] TurnManager opponent;
     [SerializeField] TextMeshProUGUI nameText;
     [SerializeField] GameObject darkening;
+
+    [Header("Game Info")]
+    public bool isTurn;
+    public bool isFirstTurn = true;
+    public bool starts;
     public SlotManager activeSlot;
+    public GameObject inactiveSlots;
+    public SlotManager[] slots;
 
     [Header("Turn Phases")]
-    public bool creaturePhase;
-    public bool resourcePhase;
-    public bool PowerPhase;
-    public bool attackPhase;
+    public bool creaturePhase = false;
+    public bool resourcePhase = false;
+    public bool PowerPhase = false;
+    public bool ActionPhase = false;
 
     [Header("Attack")]
     [SerializeField] TMP_Dropdown attackChoice;
@@ -26,9 +31,12 @@ public class TurnManager : MonoBehaviour
     public AttackType activeAttack;
     public List<ResourceType> availableRes;
 
+    [Header("Card Info")]
+    public List<GameObject> totalCreatures;
+
     void Awake()
     {
-        if (starts) StartTurn();
+        if (!starts) StartTurn();
         else nameText.color = Color.red;
     }
     public void StartTurn()
@@ -38,10 +46,29 @@ public class TurnManager : MonoBehaviour
 
         darkening.SetActive(false);
 
-        creaturePhase = true;
-        resourcePhase = true;
-        PowerPhase = true;
-        attackPhase = true;
+        if (isFirstTurn && !starts)
+        {
+            creaturePhase = true;
+        }
+        if (isFirstTurn && starts)
+        {
+            creaturePhase = true;
+            resourcePhase = true;
+            PowerPhase = true;
+        }
+        else
+        {
+            creaturePhase = true;
+            resourcePhase = true;
+            PowerPhase = true;
+            ActionPhase = true;
+        }
+
+        if (activeSlot.creature == null && totalCreatures.Count > 0)
+        {
+            
+        }
+
 
         if (activeAttack == AttackType.noAttack) attackChoice.value = 0;
         if (activeAttack == AttackType.lightAttack) attackChoice.value = 1;
@@ -54,6 +81,12 @@ public class TurnManager : MonoBehaviour
     public void PlayCreature()
     {
         if (!isTurn || !creaturePhase) return;
+
+        if (!starts && isFirstTurn)
+        {
+            creaturePhase = false;
+            SwitchTurn();
+        }
 
         Debug.Log(playerName + " playedCreature");
     }
@@ -78,28 +111,31 @@ public class TurnManager : MonoBehaviour
     {
         if (!isTurn) return;
 
+        if (attackChoice.value == 0) activeAttack = AttackType.noAttack;
         if (attackChoice.value == 1) activeAttack = AttackType.lightAttack;
-        else if (attackChoice.value == 2) activeAttack = AttackType.heavyAttack;
+        if (attackChoice.value == 2) activeAttack = AttackType.heavyAttack;
 
         Debug.Log(playerName + " changedTo: " + activeAttack);
     }
     public void PlayAttack()
     {
-        if (!isTurn || !attackPhase || activeSlot.creature == null) return;
+        if (!isTurn || activeSlot.creature == null) return;
 
         if (activeAttack == AttackType.noAttack)
         {
-            attackPhase = false;
+            ActionPhase = false;
 
             power.UsePower();
 
             Invoke(nameof(SwitchTurn), 0.5f);
         }
 
+        if (!ActionPhase) return;
+
         if (activeAttack == AttackType.lightAttack && CheckAttack(availableRes, activeSlot.creature.lightReq))
         {
             opponent.activeSlot.UpdateHealth(-activeSlot.creature.lightDamage);
-            attackPhase = false;
+            ActionPhase = false;
 
             power.UsePower();
 
@@ -109,16 +145,19 @@ public class TurnManager : MonoBehaviour
         if (activeAttack == AttackType.heavyAttack && CheckAttack(availableRes, activeSlot.creature.heavyReq))
         {
             opponent.activeSlot.UpdateHealth(-activeSlot.creature.heavyDamage);
-            attackPhase = false;
+            ActionPhase = false;
 
             power.UsePower();
 
             Invoke(nameof(SwitchTurn), 0.5f);
         }
     }
+    
     public void SwitchTurn()
     {
         if (isTurn != true) return;
+
+        if (isFirstTurn) isFirstTurn = false;
 
         darkening.SetActive(true);
 
@@ -128,7 +167,7 @@ public class TurnManager : MonoBehaviour
         creaturePhase = false;
         resourcePhase = false;
         PowerPhase = false;
-        attackPhase = false;
+        ActionPhase = false;
 
         nameText.color = Color.red;
 

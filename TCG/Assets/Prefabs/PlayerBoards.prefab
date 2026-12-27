@@ -1515,6 +1515,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8113702651737016338}
   - component: {fileID: 6092155626415786463}
+  - component: {fileID: 4444707196395257345}
   m_Layer: 5
   m_Name: PlayerBoards
   m_TagString: Untagged
@@ -1563,19 +1564,40 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TurnManager
   playerName: Player 1
-  isTurn: 0
-  starts: 1
   opponent: {fileID: 0}
   nameText: {fileID: 0}
   darkening: {fileID: 2086767499697431396}
+  isTurn: 0
+  isFirstTurn: 1
+  starts: 1
   activeSlot: {fileID: 2794721139663303056}
+  inactiveSlots: {fileID: 5334108700005937795}
+  slots:
+  - {fileID: 7614822221774719068}
+  - {fileID: 4191170145236962034}
+  - {fileID: 8670299250752908472}
+  - {fileID: 853450754880811428}
   creaturePhase: 0
   resourcePhase: 0
   PowerPhase: 0
-  attackPhase: 0
+  ActionPhase: 0
   attackChoice: {fileID: 0}
+  power: {fileID: 0}
   activeAttack: 0
   availableRes: 
+  totalCreatures: []
+--- !u!114 &4444707196395257345
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4291471266289365373}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c234b452f6a089b4f8f152069da31af3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardSwapper
 --- !u!1 &4424481804559030050
 GameObject:
   m_ObjectHideFlags: 0
@@ -2664,6 +2686,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 82232ecaaf5c13c44a169bad6a0dbd3e, type: 3}
+--- !u!114 &8670299250752908472 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5922930404059863993, guid: 82232ecaaf5c13c44a169bad6a0dbd3e, type: 3}
+  m_PrefabInstance: {fileID: 3053843971256039169}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0303c4ecd8cf85048838d96168ad4a19, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SlotManager
 --- !u!224 &8902950978489819655 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5903317889094849798, guid: 82232ecaaf5c13c44a169bad6a0dbd3e, type: 3}
@@ -2870,6 +2903,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 82232ecaaf5c13c44a169bad6a0dbd3e, type: 3}
+--- !u!114 &7614822221774719068 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5922930404059863993, guid: 82232ecaaf5c13c44a169bad6a0dbd3e, type: 3}
+  m_PrefabInstance: {fileID: 4296207156421284837}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0303c4ecd8cf85048838d96168ad4a19, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SlotManager
 --- !u!224 &7670753809123919587 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5903317889094849798, guid: 82232ecaaf5c13c44a169bad6a0dbd3e, type: 3}
@@ -3081,6 +3125,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5903317889094849798, guid: 82232ecaaf5c13c44a169bad6a0dbd3e, type: 3}
   m_PrefabInstance: {fileID: 6479106612411558429}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &853450754880811428 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5922930404059863993, guid: 82232ecaaf5c13c44a169bad6a0dbd3e, type: 3}
+  m_PrefabInstance: {fileID: 6479106612411558429}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0303c4ecd8cf85048838d96168ad4a19, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SlotManager
 --- !u!1001 &7500884649309835595
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3287,6 +3342,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5903317889094849798, guid: 82232ecaaf5c13c44a169bad6a0dbd3e, type: 3}
   m_PrefabInstance: {fileID: 7500884649309835595}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &4191170145236962034 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5922930404059863993, guid: 82232ecaaf5c13c44a169bad6a0dbd3e, type: 3}
+  m_PrefabInstance: {fileID: 7500884649309835595}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0303c4ecd8cf85048838d96168ad4a19, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SlotManager
 --- !u!1001 &8429227513829304873
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -4,21 +4,24 @@ using UnityEngine;
 
 public class SlotManager : MonoBehaviour
 {
-    public List<ResourceType> resources = new();
-
     [Header("Creature")]
-    [SerializeField] GameObject creatureSlot;
+    public GameObject creatureSlot;
 
     [Header("health")]
-    [SerializeField] TextMeshProUGUI healthText;
-    [SerializeField] UnityEngine.UI.Image healthImage;
+    public UnityEngine.UI.Image healthImage;
     public int health;
 
+    TextMeshProUGUI healthText;
+
+    [Header("Resources")]
+    public List<ResourceType> resources = new();
+    public List<GameObject> resourceCards;
+
     [Header("Power")]
-    [SerializeField] GameObject powerSlot;
+    public GameObject powerSlot;
 
     [Header("Debuff")]
-    [SerializeField] GameObject debuffSlot;
+    public GameObject debuffSlot;
 
     public Card creature;
 
@@ -36,6 +39,7 @@ public class SlotManager : MonoBehaviour
             health = creature.maxHealth;
             creature.newCard = false;
         } 
+        healthText = gameObject.transform.GetChild(7).GetComponentInChildren<TextMeshProUGUI>();
         healthText.text = health.ToString();
     }
     public void UpdateHealth(int change)
@@ -45,5 +49,24 @@ public class SlotManager : MonoBehaviour
         health = Mathf.Clamp(health += change, 0, creature.maxHealth);
 
         healthText.text = health.ToString();
+
+        if (health <= 0)
+        {
+            KillCreature();
+        }
+    }
+    public void KillCreature()
+    {
+        GameObject powerCard = powerSlot.GetComponentInChildren<CardGrabber>().gameObject;
+
+        Destroy(creature.gameObject);
+        Destroy(powerCard);
+        
+        foreach (GameObject obj in resourceCards)
+        {
+            obj.GetComponent<Resource>().RemoveResource();
+        }
+
+        healthText.text = "---";
     }
 }

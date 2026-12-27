@@ -2296,7 +2296,31 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 988286391}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1988771843}
+        m_TargetAssemblyTypeName: CardSwapper, Assembly-CSharp
+        m_MethodName: SwitchCreature
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 1200611689}
+          m_ObjectArgumentAssemblyTypeName: TMPro.TMP_Dropdown, Unity.TextMeshPro
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 5035722136952056299}
+        m_TargetAssemblyTypeName: CardSwapper, Assembly-CSharp
+        m_MethodName: SwitchCreature
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 1200611689}
+          m_ObjectArgumentAssemblyTypeName: TMPro.TMP_Dropdown, Unity.TextMeshPro
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &988286391
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3012,6 +3036,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4f2d5d57f95f45499df2e7a96586897, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PowerSlot
+  turnManager:
+  - {fileID: 1988771845}
+  - {fileID: 5035722136952056302}
 --- !u!1 &1483634702
 GameObject:
   m_ObjectHideFlags: 0
@@ -8574,6 +8601,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 8113702651737016338, guid: 3ceda49ed700583409284e8f81f190a0, type: 3}
   m_PrefabInstance: {fileID: 1988771841}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1988771843 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4444707196395257345, guid: 3ceda49ed700583409284e8f81f190a0, type: 3}
+  m_PrefabInstance: {fileID: 1988771841}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c234b452f6a089b4f8f152069da31af3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardSwapper
 --- !u!114 &1988771845 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6092155626415786463, guid: 3ceda49ed700583409284e8f81f190a0, type: 3}
@@ -13091,6 +13129,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3ceda49ed700583409284e8f81f190a0, type: 3}
+--- !u!114 &5035722136952056299 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4444707196395257345, guid: 3ceda49ed700583409284e8f81f190a0, type: 3}
+  m_PrefabInstance: {fileID: 5035722136952056298}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c234b452f6a089b4f8f152069da31af3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardSwapper
 --- !u!114 &5035722136952056302 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6092155626415786463, guid: 3ceda49ed700583409284e8f81f190a0, type: 3}

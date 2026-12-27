@@ -692,7 +692,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Card
   newCard: 1
   maxHealthText: {fileID: 6572724459314283450}
-  maxHealth: 500
+  maxHealth: 200
   lightText: {fileID: 1590059024809085384}
   lightReq: 00000000
   lightName: Atek

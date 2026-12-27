@@ -1,19 +1,28 @@
+using System.Linq;
 using UnityEngine;
 
 public class PowerSlot : MonoBehaviour, ISlot
 {
     CardType type = CardType.UsePower;
 
+    [SerializeField] TurnManager[] turnManager;
     GameObject powerCard;
 
     public void PhaseCheck(Transform t)
     {
-        Debug.Log("huh");
         CardGrabber cardGrab = t.GetComponent<CardGrabber>();
+
+        foreach (var turn in turnManager)
+        {
+            if (!turn.ActionPhase && turn.isTurn)
+            {
+                Failed(t, cardGrab);
+                return;
+            }
+        }
 
         if (type == CardType.UsePower)
         {
-            Debug.Log("heh");
             TakeCard(t, cardGrab);
             return;
         }
